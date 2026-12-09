@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1555382E-A268-4390-8610-E7B5B91F6679}|Zebra\\Zebra.csproj|x:\\4.ro\u010Dn\u00EDk\\prg\\projekty\\zebra\\zebra\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1555382E-A268-4390-8610-E7B5B91F6679}|Zebra\\Zebra.csproj|solutionrelative:zebra\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\Zebra\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Zebra\\Views\\Home\\Index.cshtml",
+              "ToolTip": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\Zebra\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Zebra\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-09T11:05:18.163Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
