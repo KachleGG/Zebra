@@ -83,8 +83,6 @@ X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\compressed\zxwof1w0eh-{
 X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\compressed\5hnd17vwtz-{0}-muycvpuwrr-muycvpuwrr.gz
 X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\compressed\02an58eyhr-{0}-87fc7y1x7t-87fc7y1x7t.gz
 X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\compressed\yuz5fi2shq-{0}-mlv21k5csn-mlv21k5csn.gz
-X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\compressed\wnchqtzqn2-{0}-rqtxwt01k3-rqtxwt01k3.gz
-X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\compressed\7py1fst4ht-{0}-rqtxwt01k3-rqtxwt01k3.gz
 X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\staticwebassets.build.json
 X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\staticwebassets.build.json.cache
 X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\staticwebassets.development.json
@@ -96,3 +94,6 @@ X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\refint\Zebra.dll
 X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\Zebra.pdb
 X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\Zebra.genruntimeconfig.cache
 X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\ref\Zebra.dll
+X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\Zebra.sourcelink.json
+X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\compressed\wnchqtzqn2-{0}-4vz2jzrmpl-4vz2jzrmpl.gz
+X:\4.ročník\PRG\projekty\Zebra\Zebra\obj\Debug\net10.0\compressed\7py1fst4ht-{0}-4vz2jzrmpl-4vz2jzrmpl.gz

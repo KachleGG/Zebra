@@ -3,8 +3,24 @@
   "WorkspaceRootPath": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{1555382E-A268-4390-8610-E7B5B91F6679}|Zebra\\Zebra.csproj|x:\\4.ro\u010Dn\u00EDk\\prg\\projekty\\zebra\\zebra\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1555382E-A268-4390-8610-E7B5B91F6679}|Zebra\\Zebra.csproj|solutionrelative:zebra\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{93FAF65C-7F22-AB33-FC46-251B0E536FE8}|Zebra\\Zebra.csproj|x:\\4.ro\u010Dn\u00EDk\\prg\\projekty\\zebra\\zebra\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{93FAF65C-7F22-AB33-FC46-251B0E536FE8}|Zebra\\Zebra.csproj|solutionrelative:zebra\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{93FAF65C-7F22-AB33-FC46-251B0E536FE8}|Zebra\\Zebra.csproj|x:\\4.ro\u010Dn\u00EDk\\prg\\projekty\\zebra\\zebra\\views\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{93FAF65C-7F22-AB33-FC46-251B0E536FE8}|Zebra\\Zebra.csproj|solutionrelative:zebra\\views\\shared\\_layout.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{93FAF65C-7F22-AB33-FC46-251B0E536FE8}|Zebra\\Zebra.csproj|x:\\4.ro\u010Dn\u00EDk\\prg\\projekty\\zebra\\zebra\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{93FAF65C-7F22-AB33-FC46-251B0E536FE8}|Zebra\\Zebra.csproj|solutionrelative:zebra\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{93FAF65C-7F22-AB33-FC46-251B0E536FE8}|Zebra\\Zebra.csproj|x:\\4.ro\u010Dn\u00EDk\\prg\\projekty\\zebra\\zebra\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{93FAF65C-7F22-AB33-FC46-251B0E536FE8}|Zebra\\Zebra.csproj|solutionrelative:zebra\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{93FAF65C-7F22-AB33-FC46-251B0E536FE8}|Zebra\\Zebra.csproj|x:\\4.ro\u010Dn\u00EDk\\prg\\projekty\\zebra\\zebra\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{93FAF65C-7F22-AB33-FC46-251B0E536FE8}|Zebra\\Zebra.csproj|solutionrelative:zebra\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,17 +30,69 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_Layout.cshtml.css",
+              "DocumentMoniker": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\Zebra\\Views\\Shared\\_Layout.cshtml.css",
+              "RelativeDocumentMoniker": "Zebra\\Views\\Shared\\_Layout.cshtml.css",
+              "ToolTip": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\Zebra\\Views\\Shared\\_Layout.cshtml.css",
+              "RelativeToolTip": "Zebra\\Views\\Shared\\_Layout.cshtml.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-09T11:18:32.858Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\Zebra\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Zebra\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\Zebra\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Zebra\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABsAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-09T11:17:29.253Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\Zebra\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Zebra\\Views\\_ViewImports.cshtml",
+              "ToolTip": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\Zebra\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Zebra\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-09T11:17:23.557Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\Zebra\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Zebra\\Views\\_ViewStart.cshtml",
+              "ToolTip": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\Zebra\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Zebra\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-09T11:17:22.286Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "Index.cshtml",
               "DocumentMoniker": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\Zebra\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "Zebra\\Views\\Home\\Index.cshtml",
               "ToolTip": "X:\\4.ro\u010Dn\u00EDk\\PRG\\projekty\\Zebra\\Zebra\\Views\\Home\\Index.cshtml",
               "RelativeToolTip": "Zebra\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-09T11:05:18.163Z",
               "EditorCaption": ""

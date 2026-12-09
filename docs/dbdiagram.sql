@@ -1,0 +1,202 @@
+CREATE TABLE IF NOT EXISTS `admins` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`username` VARCHAR(255),
+	`email` VARCHAR(255),
+	`password` VARCHAR(255),
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `products` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`name` VARCHAR(255),
+	`category_id` INTEGER,
+	`price` FLOAT,
+	`stocked_amount` INTEGER,
+	`vendor` INTEGER,
+	`sku` INTEGER,
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `orders` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`email_or_number` VARCHAR(255),
+	`shipping_method` INTEGER,
+	`payment_type` INTEGER,
+	`shipping_address` INTEGER,
+	`billing_address` INTEGER,
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `orders_products` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`order_id` INTEGER,
+	`product_id` INTEGER,
+	`amount` INTEGER,
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `categories` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`name` VARCHAR(255),
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `product_categories` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`product_id` INTEGER,
+	`category_id` INTEGER,
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `shipping_methods` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`name` VARCHAR(255),
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `payment_types` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`name` VARCHAR(255),
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `vendors` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`name` VARCHAR(255),
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `sizes` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`name` VARCHAR(255),
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `tags` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`name` VARCHAR(255),
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `colors` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`name` VARCHAR(255),
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `sizes_products` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`product_id` INTEGER,
+	`size_id` INTEGER,
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `tags_products` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`tag_id` INTEGER,
+	`product_id` INTEGER,
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `colors_products` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`color_id` INTEGER,
+	`product_id` INTEGER,
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `reviews` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`message` VARCHAR(255),
+	`rating` DOUBLE,
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `products_reviews` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`product_id` INTEGER,
+	`review_id` INTEGER,
+	PRIMARY KEY(`id`)
+);
+
+
+CREATE TABLE IF NOT EXISTS `addresses` (
+	`id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
+	`first_name` VARCHAR(255),
+	`last_name` VARCHAR(255),
+	`appartment` INTEGER,
+	`address` VARCHAR(255),
+	`city` VARCHAR(255),
+	`country` VARCHAR(255),
+	`postal_code` INTEGER,
+	PRIMARY KEY(`id`)
+);
+
+
+ALTER TABLE `orders`
+ADD FOREIGN KEY(`id`) REFERENCES `orders_products`(`order_id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `products`
+ADD FOREIGN KEY(`id`) REFERENCES `orders_products`(`product_id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `sizes`
+ADD FOREIGN KEY(`id`) REFERENCES `sizes_products`(`size_id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `colors`
+ADD FOREIGN KEY(`id`) REFERENCES `colors_products`(`color_id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `tags`
+ADD FOREIGN KEY(`id`) REFERENCES `tags_products`(`tag_id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `products`
+ADD FOREIGN KEY(`id`) REFERENCES `colors_products`(`product_id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `products`
+ADD FOREIGN KEY(`id`) REFERENCES `tags_products`(`product_id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `products`
+ADD FOREIGN KEY(`id`) REFERENCES `sizes_products`(`product_id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `vendors`
+ADD FOREIGN KEY(`id`) REFERENCES `products`(`vendor`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `shipping_methods`
+ADD FOREIGN KEY(`id`) REFERENCES `orders`(`shipping_method`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `payment_types`
+ADD FOREIGN KEY(`id`) REFERENCES `orders`(`payment_type`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `addresses`
+ADD FOREIGN KEY(`id`) REFERENCES `orders`(`shipping_address`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `addresses`
+ADD FOREIGN KEY(`id`) REFERENCES `orders`(`billing_address`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `reviews`
+ADD FOREIGN KEY(`id`) REFERENCES `products_reviews`(`review_id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `products`
+ADD FOREIGN KEY(`id`) REFERENCES `products_reviews`(`product_id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `products`
+ADD FOREIGN KEY(`id`) REFERENCES `product_categories`(`product_id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
+ALTER TABLE `categories`
+ADD FOREIGN KEY(`id`) REFERENCES `product_categories`(`category_id`)
+ON UPDATE NO ACTION ON DELETE NO ACTION;
