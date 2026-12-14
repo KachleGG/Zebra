@@ -1,0 +1,22 @@
+@* Placeholder model (name, image, price, old price, badge, filled stars, countdown) — swap for your product model. *@
+@model (string Name, string Img, string Price, string Old, string Badge, int Stars, bool Countdown)
+<div class="product-card">
+    <a asp-controller="Products" asp-action="Detail" class="product-img">
+        <img src="~/img/products/@(Model.Img).jpg" alt="@Model.Name" />
+        @if (Model.Badge != "")
+        {
+            <span class="badge @(Model.Badge == "New" ? "badge-right" : "")">@Model.Badge</span>
+        }
+        @if (Model.Countdown)
+        {
+            <div class="countdown">
+                <span>481<small>Days</small></span><span>10<small>Hour</small></span><span>00<small>Mint</small></span><span>03<small>Sec</small></span>
+            </div>
+        }
+    </a>
+    <div class="product-body">
+        <a asp-controller="Products" asp-action="Detail" class="product-name">@Model.Name</a>
+        <partial name="_Stars" model="Model.Stars" />
+        <div class="price">@Model.Price @if (Model.Old != "") { <del>@Model.Old</del> }</div>
+    </div>
+</div>

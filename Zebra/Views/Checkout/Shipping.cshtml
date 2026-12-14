@@ -1,0 +1,19 @@
+@{
+    Layout = "_CheckoutLayout";
+    ViewData["Title"] = "Shipping";
+    ViewData["Step"] = 2;
+}
+<div class="co-box co-review">
+    <div><span>Contact</span><p>a@aasdf.com</p><a asp-action="Information">Change</a></div>
+    <div><span>Ship to</span><p>asd, 111 asdf , Czechia</p><a asp-action="Information">Change</a></div>
+</div>
+
+<h2 class="co-section">Shipping method</h2>
+<div class="co-box">
+    <label class="co-radio"><input type="radio" name="method" checked /> Standard <b>$0.24</b></label>
+</div>
+
+<div class="co-nav">
+    <a asp-action="Information">&lsaquo; Return to information</a>
+    <a asp-action="Payment" class="co-btn">Continue to payment</a>
+</div>

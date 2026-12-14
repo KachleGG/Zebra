@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Your Shopping Cart";
+    var items = new[]
+    {
+        ("11. Product with video", "navy", "heels-nude", "$39.00"),
+        ("Demo product title", "", "bag", "$50.00"),
+    };
+}
+
+<partial name="_PageBanner" model='new[] { "Your Shopping Cart" }' />
+
+<div class="container cart-page">
+    <form action="#">
+        <table class="cart-table">
+            <thead>
+                <tr><th>Image</th><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th>Remove</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var (name, variant, img, price) in items)
+                {
+                    <tr>
+                        <td class="cart-img"><a asp-controller="Products" asp-action="Detail"><img src="~/img/products/@(img).jpg" alt="@name" /></a></td>
+                        <td><a asp-controller="Products" asp-action="Detail">@name</a>@if (variant != "") { <br /><span>@variant</span> }</td>
+                        <td>@price</td>
+                        <td>
+                            <div class="cart-qty">
+                                <button type="button" aria-label="Decrease">(-)</button>
+                                <input type="number" value="1" min="1" aria-label="Quantity" />
+                                <button type="button" aria-label="Increase">(+)</button>
+                            </div>
+                        </td>
+                        <td>@price</td>
+                        <td><button type="button" class="cart-remove" aria-label="Remove">&times;</button></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="cart-buttons">
+            <button type="submit" class="btn-dark">Update Cart</button>
+            <a asp-controller="Products" asp-action="Index" class="btn-dark">Continue Shopping</a>
+            <button type="button" class="btn-dark">Clear Cart</button>
+        </div>
+    </form>
+
+    <div class="cart-bottom">
+        <form class="shipping-estimate" action="#">
+            <h3>Get shipping estimatesss</h3>
+            <select aria-label="Country"><option>---</option><option>Czechia</option></select>
+            <input type="text" placeholder="Zip/Postal Code" aria-label="Zip/Postal Code" />
+            <button type="submit" class="btn-dark">Calculate shipping</button>
+        </form>
+        <div class="cart-totals">
+            <h3>Cart Totals</h3>
+            <table>
+                <tr><th>Subtotal</th><td>$89.00</td></tr>
+                <tr><th>Total</th><td><b>$89.00</b></td></tr>
+            </table>
+            <a asp-controller="Checkout" asp-action="Information" class="btn-dark">Proceed to Checkout</a>
+        </div>
+    </div>
+</div>

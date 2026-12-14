@@ -1,0 +1,13 @@
+@* Page title banner; the model is the breadcrumb trail, and the last entry is the page title. *@
+@model string[]
+<section class="page-banner">
+    <h1>@Model[^1]</h1>
+    <div class="breadcrumb">
+        <a asp-controller="Home" asp-action="Index">Home</a>
+        @foreach (var crumb in Model[..^1])
+        {
+            <span>&rsaquo;</span><a asp-controller="Products" asp-action="Index">@crumb</a>
+        }
+        <span>&rsaquo;</span><span class="active">@Model[^1]</span>
+    </div>
+</section>

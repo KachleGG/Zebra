@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Debra - Checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="checkout">
+    <div class="co-main">
+        <div class="co-inner">
+            <a asp-controller="Home" asp-action="Index" class="logo logo-dark">DEBRA</a>
+            @* Step: 1 Information, 2 Shipping, 3 Payment, 4 Complete (breadcrumb hidden) *@
+            @{ var step = (int)(ViewData["Step"] ?? 1); }
+            @if (step < 4)
+            {
+                <nav class="co-steps">
+                    <a asp-controller="Cart" asp-action="Index">Cart</a>
+                    @foreach (var (i, name) in new[] { (1, "Information"), (2, "Shipping"), (3, "Payment") })
+                    {
+                        <span class="sep">&rsaquo;</span>
+                        if (i < step) { <a asp-controller="Checkout" asp-action="@name">@name</a> }
+                        else { <span class="@(i == step ? "current" : "")">@name</span> }
+                    }
+                </nav>
+            }
+            @RenderBody()
+            <footer class="co-footer">All rights reserved Debra Demo</footer>
+        </div>
+    </div>
+    <aside class="co-summary">
+        <div class="co-inner">
+            @foreach (var (name, variant, img, price) in new[] { ("11. Product with video", "navy", "heels-nude", "$39.00"), ("Demo product title", "", "bag", "$50.00") })
+            {
+                <div class="co-item">
+                    <div class="co-thumb"><img src="~/img/products/@(img).jpg" alt="@name" /><span>1</span></div>
+                    <div class="co-item-name">@name @if (variant != "") { <small>@variant</small> }</div>
+                    <div>@price</div>
+                </div>
+            }
+            <div class="co-lines">
+                <div><span>Subtotal</span><span>$89.00</span></div>
+                <div><span>Shipping</span>@if (step == 1) { <small>Calculated at next step</small> } else { <span>$0.24</span> }</div>
+            </div>
+            <div class="co-total">
+                <span>Total</span>
+                <span><small>USD</small> @(step == 1 ? "$89.00" : "$89.24")</span>
+            </div>
+        </div>
+    </aside>
+</body>
+</html>
