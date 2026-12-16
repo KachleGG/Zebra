@@ -1,6 +1,6 @@
+@model IEnumerable<dynamic>
 @{
     ViewData["Title"] = "Shipping methods";
-    var methods = new[] { (1, "Standard delivery", 99.00m), (2, "Express delivery", 199.00m), (3, "Pickup in store", 0.00m) };
 }
 
 <form method="post" asp-action="Save" class="d-flex gap-2 mb-3">
@@ -16,19 +16,19 @@
             <tr><th>ID</th><th>Name and price</th><th></th></tr>
         </thead>
         <tbody>
-            @foreach (var (id, name, price) in methods)
+            @foreach (var method in Model)
             {
                 <tr>
-                    <td>@id</td>
+                    <td>@method.Id</td>
                     <td>
-                        <form method="post" asp-action="Save" asp-route-id="@id" class="d-flex gap-2">
-                            <input name="name" value="@name" class="form-control form-control-sm w-auto" required maxlength="255" aria-label="Name of row @id" />
-                            <input name="price" type="number" step="0.01" min="0" value="@price.ToString("0.00")" class="form-control form-control-sm w-auto" required aria-label="Price of row @id" />
+                        <form method="post" asp-action="Save" asp-route-id="@method.Id" class="d-flex gap-2">
+                            <input name="name" value="@method.Name" class="form-control form-control-sm w-auto" required maxlength="255" aria-label="Name of row @method.Id" />
+                            <input name="price" type="number" step="0.01" min="0" value="@method.Price.ToString("0.00")" class="form-control form-control-sm w-auto" required aria-label="Price of row @method.Id" />
                             <button class="btn btn-sm btn-outline-secondary">Save</button>
                         </form>
                     </td>
                     <td class="text-end">
-                        <form method="post" asp-action="Delete" asp-route-id="@id" onsubmit="return confirm('Delete this row?')">
+                        <form method="post" asp-action="Delete" asp-route-id="@method.Id" onsubmit="return confirm('Delete this row?')">
                             <button class="btn btn-sm btn-outline-danger">Delete</button>
                         </form>
                     </td>

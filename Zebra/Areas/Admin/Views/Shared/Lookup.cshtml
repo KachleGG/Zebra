@@ -1,5 +1,5 @@
 @* Shared by every name-only table: categories, vendors, sizes, colors, tags, payment types. *@
-@model IEnumerable<(int Id, string Name)>
+@model IEnumerable<dynamic>
 
 <form method="post" asp-action="Save" class="d-flex gap-2 mb-3">
     <label for="new-name" class="visually-hidden">New name</label>

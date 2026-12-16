@@ -1,31 +1,54 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Zebra.Models;
 
 namespace Zebra.Areas.Admin.Controllers
 {
-    // Static shell: sample rows instead of MyContext.Colors. Save/Delete only redirect back.
     [Area("Admin")]
     public class ColorsController : Controller
     {
-        private static readonly (int Id, string Name)[] SampleRows = { (1, "Black"), (2, "White"), (3, "Pink"), (4, "Blue") };
+        private readonly MyContext _context;
+
+        public ColorsController(MyContext context)
+        {
+            _context = context;
+        }
 
         public IActionResult Index()
         {
             ViewData["Title"] = "Colors";
-            return View("Lookup", SampleRows); // Views/Shared/Lookup.cshtml
+            var colors = _context.Colors
+                .OrderBy(c => c.Id)
+                .ToList()
+                .Select(c => new { Id = c.Id, Name = c.Name });
+            return View("Lookup", colors);
         }
 
-        // id == null -> new row, otherwise rename row id.
         [HttpPost]
         public IActionResult Save(int? id, string name)
         {
-            // MyContext: add or update the row in Colors, then SaveChanges().
+            if (id == null)
+            {
+                var color = new Color { Name = name };
+                _context.Colors.Add(color);
+            }
+            else
+            {
+                var color = _context.Colors.Find(id);
+                if (color == null) return NotFound();
+                color.Name = name;
+            }
+            _context.SaveChanges();
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
         public IActionResult Delete(int id)
         {
-            // MyContext: remove the row from Colors, then SaveChanges().
+            var color = _context.Colors.Find(id);
+            if (color == null) return NotFound();
+            _context.Colors.Remove(color);
+            _context.SaveChanges();
             return RedirectToAction(nameof(Index));
         }
     }

@@ -1,31 +1,54 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Zebra.Models;
 
 namespace Zebra.Areas.Admin.Controllers
 {
-    // Static shell: sample rows instead of MyContext.PaymentTypes. Save/Delete only redirect back.
     [Area("Admin")]
     public class PaymentTypesController : Controller
     {
-        private static readonly (int Id, string Name)[] SampleRows = { (1, "Credit card"), (2, "Bank transfer"), (3, "Cash on delivery") };
+        private readonly MyContext _context;
+
+        public PaymentTypesController(MyContext context)
+        {
+            _context = context;
+        }
 
         public IActionResult Index()
         {
             ViewData["Title"] = "Payment types";
-            return View("Lookup", SampleRows); // Views/Shared/Lookup.cshtml
+            var types = _context.PaymentTypes
+                .OrderBy(pt => pt.Id)
+                .ToList()
+                .Select(pt => new { Id = pt.Id, Name = pt.Name });
+            return View("Lookup", types);
         }
 
-        // id == null -> new row, otherwise rename row id.
         [HttpPost]
         public IActionResult Save(int? id, string name)
         {
-            // MyContext: add or update the row in PaymentTypes, then SaveChanges().
+            if (id == null)
+            {
+                var type = new PaymentType { Name = name };
+                _context.PaymentTypes.Add(type);
+            }
+            else
+            {
+                var type = _context.PaymentTypes.Find(id);
+                if (type == null) return NotFound();
+                type.Name = name;
+            }
+            _context.SaveChanges();
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
         public IActionResult Delete(int id)
         {
-            // MyContext: remove the row from PaymentTypes, then SaveChanges().
+            var type = _context.PaymentTypes.Find(id);
+            if (type == null) return NotFound();
+            _context.PaymentTypes.Remove(type);
+            _context.SaveChanges();
             return RedirectToAction(nameof(Index));
         }
     }

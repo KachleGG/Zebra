@@ -1,32 +1,61 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Zebra.Models;
 
 namespace Zebra.Areas.Admin.Controllers
 {
-    // Static shell: sample rows instead of MyContext.Categories. Save/Delete only redirect back.
     [Area("Admin")]
     public class CategoriesController : Controller
     {
-        private static readonly (int Id, string Name)[] SampleRows = { (1, "Women"), (2, "Men"), (3, "Bags"), (4, "Shoes"), (5, "Accessories") };
+        private readonly MyContext _context;
+
+        public CategoriesController(MyContext context)
+        {
+            _context = context;
+        }
 
         public IActionResult Index()
         {
             ViewData["Title"] = "Categories";
-            return View("Lookup", SampleRows); // Views/Shared/Lookup.cshtml
+            var categories = _context.Categories
+                .OrderBy(c => c.Id)
+                .ToList()
+                .Select(c => new { Id = c.Id, Name = c.Name });
+            return View("Lookup", categories);
         }
 
-        // id == null -> new row, otherwise rename row id.
         [HttpPost]
         public IActionResult Save(int? id, string name)
         {
-            // MyContext: add or update the row in Categories, then SaveChanges().
+            if (id == null)
+            {
+                var category = new Category { Name = name };
+                _context.Categories.Add(category);
+            }
+            else
+            {
+                var category = _context.Categories.Find(id);
+                if (category == null) return NotFound();
+                category.Name = name;
+            }
+            _context.SaveChanges();
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
         public IActionResult Delete(int id)
         {
-            // MyContext: remove the row from Categories, then SaveChanges().
+            var category = _context.Categories.Find(id);
+            if (category == null) return NotFound();
+            _context.Categories.Remove(category);
+            _context.SaveChanges();
             return RedirectToAction(nameof(Index));
         }
+    }
+
+    public class LookupRow
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
     }
 }

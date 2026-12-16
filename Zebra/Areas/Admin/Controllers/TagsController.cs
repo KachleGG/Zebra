@@ -1,31 +1,54 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Zebra.Models;
 
 namespace Zebra.Areas.Admin.Controllers
 {
-    // Static shell: sample rows instead of MyContext.Tags. Save/Delete only redirect back.
     [Area("Admin")]
     public class TagsController : Controller
     {
-        private static readonly (int Id, string Name)[] SampleRows = { (1, "New"), (2, "Sale"), (3, "Summer") };
+        private readonly MyContext _context;
+
+        public TagsController(MyContext context)
+        {
+            _context = context;
+        }
 
         public IActionResult Index()
         {
             ViewData["Title"] = "Tags";
-            return View("Lookup", SampleRows); // Views/Shared/Lookup.cshtml
+            var tags = _context.Tags
+                .OrderBy(t => t.Id)
+                .ToList()
+                .Select(t => new { Id = t.Id, Name = t.Name });
+            return View("Lookup", tags);
         }
 
-        // id == null -> new row, otherwise rename row id.
         [HttpPost]
         public IActionResult Save(int? id, string name)
         {
-            // MyContext: add or update the row in Tags, then SaveChanges().
+            if (id == null)
+            {
+                var tag = new Tag { Name = name };
+                _context.Tags.Add(tag);
+            }
+            else
+            {
+                var tag = _context.Tags.Find(id);
+                if (tag == null) return NotFound();
+                tag.Name = name;
+            }
+            _context.SaveChanges();
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
         public IActionResult Delete(int id)
         {
-            // MyContext: remove the row from Tags, then SaveChanges().
+            var tag = _context.Tags.Find(id);
+            if (tag == null) return NotFound();
+            _context.Tags.Remove(tag);
+            _context.SaveChanges();
             return RedirectToAction(nameof(Index));
         }
     }

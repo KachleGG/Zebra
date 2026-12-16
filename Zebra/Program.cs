@@ -7,6 +7,8 @@ namespace Zebra
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            builder.Services.AddDbContext<MyContext>();
+
             // Every POST form must carry the antiforgery token (the <form> tag helper adds it).
             builder.Services.AddControllersWithViews(options =>
                 options.Filters.Add(new Microsoft.AspNetCore.Mvc.AutoValidateAntiforgeryTokenAttribute()));

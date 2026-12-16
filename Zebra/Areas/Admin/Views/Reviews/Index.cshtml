@@ -1,10 +1,7 @@
+@model List<Review>
+@using Zebra.Models
 @{
     ViewData["Title"] = "Reviews";
-    var reviews = new[]
-    {
-        (1, "Summer dress", "Jane", 5, "Fits perfectly.", "15.12.2026"),
-        (2, "Leather bag", "Tom", 3, "Nice, but smaller than expected.", "12.12.2026"),
-    };
 }
 
 <div class="table-responsive">
@@ -13,16 +10,16 @@
             <tr><th>Product</th><th>Author</th><th class="text-end">Rating</th><th>Message</th><th>Created</th><th></th></tr>
         </thead>
         <tbody>
-            @foreach (var (id, product, author, rating, message, created) in reviews)
+            @foreach (var review in Model)
             {
                 <tr>
-                    <td>@product</td>
-                    <td>@author</td>
-                    <td class="text-end text-nowrap">@rating / 5</td>
-                    <td>@message</td>
-                    <td>@created</td>
+                    <td>@review.Product.Name</td>
+                    <td>@review.AuthorName</td>
+                    <td class="text-end text-nowrap">@review.Rating / 5</td>
+                    <td>@review.Message</td>
+                    <td>@review.CreatedAt.ToString("dd.MM.yyyy")</td>
                     <td class="text-end">
-                        <form method="post" asp-action="Delete" asp-route-id="@id" onsubmit="return confirm('Delete this review?')">
+                        <form method="post" asp-action="Delete" asp-route-id="@review.Id" onsubmit="return confirm('Delete this review?')">
                             <button class="btn btn-sm btn-outline-danger">Delete</button>
                         </form>
                     </td>

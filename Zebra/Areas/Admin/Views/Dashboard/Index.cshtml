@@ -1,12 +1,8 @@
+@model List<Order>
+@using Zebra.Models
 @{
     ViewData["Title"] = "Dashboard";
-    var stats = new[] { ("Products", "24"), ("Categories", "5"), ("New orders", "3"), ("Out of stock", "2") };
-    var latestOrders = new[]
-    {
-        (1003, "jane@example.com", "16.12.2026 10:42", "new", 1250.00m),
-        (1002, "+420 777 123 456", "15.12.2026 18:05", "paid", 899.00m),
-        (1001, "tom@example.com", "14.12.2026 09:13", "shipped", 2310.50m),
-    };
+    var stats = ViewBag.Stats as (string Label, string Value)[];
 }
 
 <div class="row g-3 mb-4">
@@ -30,14 +26,14 @@
             <tr><th>#</th><th>Customer</th><th>Created</th><th>Status</th><th class="text-end">Total</th></tr>
         </thead>
         <tbody>
-            @foreach (var (id, contact, created, status, total) in latestOrders)
+            @foreach (var order in Model)
             {
                 <tr>
-                    <td><a asp-controller="Orders" asp-action="Detail" asp-route-id="@id">@id</a></td>
-                    <td>@contact</td>
-                    <td>@created</td>
-                    <td><partial name="_StatusBadge" model="status" /></td>
-                    <td class="text-end">@total.ToString("0.00")</td>
+                    <td><a asp-action="Detail" asp-controller="Orders" asp-route-id="@order.Id">@order.Id</a></td>
+                    <td>@order.EmailOrPhone</td>
+                    <td>@order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td><partial name="_StatusBadge" model="order.Status" /></td>
+                    <td class="text-end">@order.TotalPrice.ToString("0.00")</td>
                 </tr>
             }
         </tbody>
