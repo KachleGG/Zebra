@@ -1,0 +1,84 @@
+@* Read-only. Prices are the snapshot stored in orders_products, not the current product prices. *@
+@{
+    ViewData["Title"] = $"Order #{ViewData["Id"]}";
+    var shippingPrice = 99.00m;
+    var items = new[]
+    {
+        // (product name, size, color, unit price excl. VAT, discount %, VAT %, amount)
+        ("Summer dress", "M", "Pink", 29.00m, 0m, 21m, 2),
+        ("Leather bag", "", "Black", 50.00m, 10m, 21m, 1),
+    };
+
+    // Same formula the checkout uses: price after discount, plus VAT, times amount.
+    decimal LineTotal(decimal unitPrice, decimal discount, decimal vat, int amount) =>
+        Math.Round(unitPrice * (1 - discount / 100) * (1 + vat / 100) * amount, 2);
+
+    var itemsTotal = items.Sum(i => LineTotal(i.Item4, i.Item5, i.Item6, i.Item7));
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Order</h2>
+                <p class="mb-1">Created: 16.12.2026 10:42</p>
+                <p class="mb-1">Status: <partial name="_StatusBadge" model='"new"' /></p>
+                <p class="mb-1">Contact: jane@example.com</p>
+                <p class="mb-1">Shipping: Standard delivery</p>
+                <p class="mb-0">Payment: Credit card</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Shipping address</h2>
+                <p class="mb-1">Jane Doe</p>
+                <p class="mb-1">Main Street 12, Apt 4B</p>
+                <p class="mb-1">110 00 Prague</p>
+                <p class="mb-0">Czech Republic</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">Billing address</h2>
+                <p class="mb-0">Same as shipping address</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5">Items</h2>
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Product</th><th>Size</th><th>Color</th><th class="text-end">Unit price excl. VAT</th>
+                <th class="text-end">Discount</th><th class="text-end">VAT</th><th class="text-end">Amount</th><th class="text-end">Total incl. VAT</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var (name, size, color, unitPrice, discount, vat, amount) in items)
+            {
+                <tr>
+                    <td>@name</td>
+                    <td>@size</td>
+                    <td>@color</td>
+                    <td class="text-end">@unitPrice.ToString("0.00")</td>
+                    <td class="text-end">@discount %</td>
+                    <td class="text-end">@vat %</td>
+                    <td class="text-end">@amount</td>
+                    <td class="text-end">@LineTotal(unitPrice, discount, vat, amount).ToString("0.00")</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot class="table-light">
+            <tr><td colspan="7">Shipping</td><td class="text-end">@shippingPrice.ToString("0.00")</td></tr>
+            <tr><th colspan="7">Total</th><th class="text-end">@((itemsTotal + shippingPrice).ToString("0.00"))</th></tr>
+        </tfoot>
+    </table>
+</div>
+
+<a asp-action="Index" class="btn btn-outline-secondary">&larr; All orders</a>

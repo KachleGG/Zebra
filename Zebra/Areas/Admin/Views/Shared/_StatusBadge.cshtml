@@ -1,0 +1,13 @@
+@* Order status as a coloured Bootstrap badge. *@
+@model string
+@{
+    var color = Model switch
+    {
+        "new" => "primary",
+        "paid" => "success",
+        "shipped" => "warning",
+        "cancelled" => "danger",
+        _ => "secondary", // completed
+    };
+}
+<span class="badge text-bg-@color">@Model</span>

@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Orders";
+    var orders = new[]
+    {
+        (1003, "jane@example.com", "16.12.2026 10:42", "Standard delivery", "Credit card", "new", 1250.00m),
+        (1002, "+420 777 123 456", "15.12.2026 18:05", "Pickup in store", "Cash on delivery", "paid", 899.00m),
+        (1001, "tom@example.com", "14.12.2026 09:13", "Express delivery", "Bank transfer", "shipped", 2310.50m),
+    };
+}
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr><th>#</th><th>Customer</th><th>Created</th><th>Shipping</th><th>Payment</th><th>Status</th><th class="text-end">Total</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var (id, contact, created, shipping, payment, status, total) in orders)
+            {
+                <tr>
+                    <td><a asp-action="Detail" asp-route-id="@id">@id</a></td>
+                    <td>@contact</td>
+                    <td>@created</td>
+                    <td>@shipping</td>
+                    <td>@payment</td>
+                    <td><partial name="_StatusBadge" model="status" /></td>
+                    <td class="text-end">@total.ToString("0.00")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

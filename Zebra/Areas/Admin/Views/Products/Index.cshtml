@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Products";
+    var products = new[]
+    {
+        // (id, primary image, name, sku, price excl. VAT, discount %, VAT %, in stock, categories)
+        (1, "dress", "Summer dress", "DR-001", 29.00m, 0m, 21m, 12, "Women"),
+        (2, "bag", "Leather bag", "BG-002", 50.00m, 10m, 21m, 4, "Bags, Accessories"),
+        (3, "heels-nude", "Nude heels", "SH-003", 39.00m, 0m, 21m, 0, "Women, Shoes"),
+        (4, "watch", "Classic watch", "AC-004", 55.00m, 27m, 21m, 7, "Accessories"),
+    };
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">New product</a>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th></th><th>Name</th><th>SKU</th><th class="text-end">Price excl. VAT</th>
+                <th class="text-end">Discount</th><th class="text-end">VAT</th><th class="text-end">In stock</th><th>Categories</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var (id, img, name, sku, price, discount, vat, stock, categories) in products)
+            {
+                <tr>
+                    <td><img src="~/img/products/@(img).jpg" alt="" width="48" height="48" class="rounded object-fit-cover" /></td>
+                    <td><a asp-action="Edit" asp-route-id="@id">@name</a></td>
+                    <td>@sku</td>
+                    <td class="text-end">@price.ToString("0.00")</td>
+                    <td class="text-end">@discount %</td>
+                    <td class="text-end">@vat %</td>
+                    <td class="text-end @(stock == 0 ? "text-danger fw-semibold" : null)">@stock</td>
+                    <td>@categories</td>
+                    <td>
+                        <div class="d-flex gap-2 justify-content-end">
+                            <a asp-action="Edit" asp-route-id="@id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                            <form method="post" asp-action="Delete" asp-route-id="@id" onsubmit="return confirm('Delete this product?')">
+                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

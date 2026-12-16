@@ -1,0 +1,35 @@
+@* Shared by every name-only table: categories, vendors, sizes, colors, tags, payment types. *@
+@model IEnumerable<(int Id, string Name)>
+
+<form method="post" asp-action="Save" class="d-flex gap-2 mb-3">
+    <label for="new-name" class="visually-hidden">New name</label>
+    <input id="new-name" name="name" class="form-control w-auto" required maxlength="255" placeholder="New name" />
+    <button class="btn btn-primary">Add</button>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr><th>ID</th><th>Name</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model)
+            {
+                <tr>
+                    <td>@row.Id</td>
+                    <td>
+                        <form method="post" asp-action="Save" asp-route-id="@row.Id" class="d-flex gap-2">
+                            <input name="name" value="@row.Name" class="form-control form-control-sm w-auto" required maxlength="255" aria-label="Name of row @row.Id" />
+                            <button class="btn btn-sm btn-outline-secondary">Save</button>
+                        </form>
+                    </td>
+                    <td class="text-end">
+                        <form method="post" asp-action="Delete" asp-route-id="@row.Id" onsubmit="return confirm('Delete this row?')">
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

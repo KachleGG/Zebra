@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    var stats = new[] { ("Products", "24"), ("Categories", "5"), ("New orders", "3"), ("Out of stock", "2") };
+    var latestOrders = new[]
+    {
+        (1003, "jane@example.com", "16.12.2026 10:42", "new", 1250.00m),
+        (1002, "+420 777 123 456", "15.12.2026 18:05", "paid", 899.00m),
+        (1001, "tom@example.com", "14.12.2026 09:13", "shipped", 2310.50m),
+    };
+}
+
+<div class="row g-3 mb-4">
+    @foreach (var (label, value) in stats)
+    {
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-body-secondary">@label</div>
+                    <div class="fs-2 fw-semibold">@value</div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<h2 class="h5">Latest orders</h2>
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr><th>#</th><th>Customer</th><th>Created</th><th>Status</th><th class="text-end">Total</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var (id, contact, created, status, total) in latestOrders)
+            {
+                <tr>
+                    <td><a asp-controller="Orders" asp-action="Detail" asp-route-id="@id">@id</a></td>
+                    <td>@contact</td>
+                    <td>@created</td>
+                    <td><partial name="_StatusBadge" model="status" /></td>
+                    <td class="text-end">@total.ToString("0.00")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,46 @@
+@{
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    var catalog = new[] { ("Products", "Products"), ("Categories", "Categories"), ("Vendors", "Vendors"), ("Sizes", "Sizes"), ("Colors", "Colors"), ("Tags", "Tags"), ("Reviews", "Reviews") };
+    var sales = new[] { ("Orders", "Orders"), ("ShippingMethods", "Shipping methods"), ("PaymentTypes", "Payment types") };
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Zebra admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <aside class="col-md-3 col-xl-2 bg-dark p-3 d-flex flex-column">
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="fs-4 text-white text-decoration-none mb-3">ZEBRA <small class="fs-6 text-secondary">admin</small></a>
+
+                <nav class="nav nav-pills flex-column flex-grow-1">
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="nav-link @(current == "Dashboard" ? "active" : "text-white")">Dashboard</a>
+
+                    <h2 class="h6 small text-uppercase text-secondary mt-4 mb-2 px-3">Catalog</h2>
+                    @foreach (var (controller, label) in catalog)
+                    {
+                        <a asp-area="Admin" asp-controller="@controller" asp-action="Index" class="nav-link @(current == controller ? "active" : "text-white")">@label</a>
+                    }
+
+                    <h2 class="h6 small text-uppercase text-secondary mt-4 mb-2 px-3">Sales</h2>
+                    @foreach (var (controller, label) in sales)
+                    {
+                        <a asp-area="Admin" asp-controller="@controller" asp-action="Index" class="nav-link @(current == controller ? "active" : "text-white")">@label</a>
+                    }
+                </nav>
+
+                <a asp-area="" asp-controller="Home" asp-action="Index" class="nav-link text-white-50 px-3">&larr; Back to shop</a>
+            </aside>
+
+            <main class="col p-4">
+                <h1 class="h3 mb-4">@ViewData["Title"]</h1>
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+</body>
+</html>
