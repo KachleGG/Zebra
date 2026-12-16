@@ -38,6 +38,7 @@
 
             <main class="col p-4">
                 <h1 class="h3 mb-4">@ViewData["Title"]</h1>
+                @if (TempData["Error"] is string error) { <div class="alert alert-danger">@error</div> }
                 @RenderBody()
             </main>
         </div>

@@ -1,0 +1,10 @@
+@model CheckoutInfo
+@{ var a = Model.Shipping; }
+<div class="co-box co-review">
+    <div><span>Contact</span><p>@Model.EmailOrPhone</p><a asp-action="Information">Change</a></div>
+    <div><span>Ship to</span><p>@a.FirstName @a.LastName, @a.AddressLine@(string.IsNullOrEmpty(a.Apartment) ? "" : $" {a.Apartment}"), @a.PostalCode @a.City, @a.Country</p><a asp-action="Information">Change</a></div>
+    @if (ViewBag.Method is ShippingMethod m)
+    {
+        <div><span>Method</span><p>@m.Name · $@m.Price.ToString("0.00")</p><a asp-action="Shipping">Change</a></div>
+    }
+</div>

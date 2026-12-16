@@ -46,8 +46,13 @@ namespace Zebra.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult Delete(int id)
         {
-            var method = _context.ShippingMethods.Find(id);
+            var method = _context.ShippingMethods.Include(x => x.Orders).FirstOrDefault(x => x.Id == id);
             if (method == null) return NotFound();
+            if (method.Orders.Count > 0)
+            {
+                TempData["Error"] = $"This shipping method is used by {method.Orders.Count} order(s) and can't be deleted.";
+                return RedirectToAction(nameof(Index));
+            }
             _context.ShippingMethods.Remove(method);
             _context.SaveChanges();
             return RedirectToAction(nameof(Index));

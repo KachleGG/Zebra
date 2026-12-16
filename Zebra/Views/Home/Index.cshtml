@@ -1,31 +1,8 @@
-﻿@{
+@{
     ViewData["Title"] = "Home";
-    var arrivals = new[]
-    {
-        ("Dummy product name", "sweater", "$79.00", "", "", 0, false),
-        ("Dummy text for title", "belt", "$39.00", "$60.00", "-35%", 0, true),
-        ("Demo product title", "dress", "$29.00", "", "", 0, false),
-        ("Dummy product name", "hoodie", "$29.00", "", "", 0, false),
-        ("Dummy text for title", "tshirt", "$55.00", "$75.00", "-27%", 0, false),
-        ("Demo product title", "bag", "$50.00", "", "", 0, false),
-        ("Dummy product name", "vest", "$19.00", "$29.00", "-34%", 0, false),
-        ("Dummy text for title", "watch", "$70.00", "$85.00", "-18%", 0, false),
-    };
-    var lists = new[]
-    {
-        ("Top Rated", new[] {
-            ("Dummy product name", "sweater", "$79.00", "", 0),
-            ("Dummy text for title", "belt", "$39.00", "$60.00", 0),
-            ("Demo product title", "dress", "$29.00", "", 0) }),
-        ("Featured", new[] {
-            ("Dummy product name", "sweater", "$79.00", "", 0),
-            ("Product dummy title", "dress", "$79.00", "", 3),
-            ("Dummy text for title", "belt", "$39.00", "$60.00", 0) }),
-        ("Bestseller Products", new[] {
-            ("Demo product title", "dress", "$29.00", "", 0),
-            ("Demo product title", "bag", "$50.00", "", 0),
-            ("Demo product title", "travel-bag", "$80.00", "", 0) }),
-    };
+    var arrivals = (List<Product>)ViewBag.Arrivals;
+    var lists = ((string Title, List<Product> Items)[])ViewBag.Lists;
+    var categories = (List<Category>)ViewBag.Categories;
 }
 
 <div class="container">
@@ -36,21 +13,22 @@
             <p>It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.</p>
             <a asp-controller="Products" asp-action="Index" class="btn">Shopping Now</a>
         </div>
-        <div class="hero-dots"><span class="active"></span><span></span></div>
     </section>
 
     <section class="features">
-        <div class="feature"><img src="~/img/icon-shipping.png" alt="" /><div><h3>Free Shipping</h3><p>Free shipping on order</p></div></div>
+        <div class="feature"><img src="~/img/icon-shipping.png" alt="" /><div><h3>Fast Shipping</h3><p>Pick standard, express or pickup</p></div></div>
         <div class="feature"><img src="~/img/icon-support.png" alt="" /><div><h3>Support 24/7</h3><p>Contact us 24 hrs a day</p></div></div>
-        <div class="feature"><img src="~/img/icon-secure.png" alt="" /><div><h3>Payment Secure</h3><p>Free shipping on order</p></div></div>
+        <div class="feature"><img src="~/img/icon-secure.png" alt="" /><div><h3>No Registration</h3><p>Order as a guest in a minute</p></div></div>
     </section>
 
     <section>
         <h2 class="section-title">Arrivals Product</h2>
         <div class="tabs-inline">
-            <a href="#" class="active">Top Sell</a>
-            <a href="#">Best Sellers</a>
-            <a href="#">New Arrivals</a>
+            <a asp-controller="Home" asp-action="Index" class="active">Newest</a>
+            @foreach (var c in categories.Take(4))
+            {
+                <a asp-controller="Products" asp-action="Index" asp-route-category="@c.Id">@c.Name</a>
+            }
         </div>
         <div class="product-grid cols-4 joined">
             @foreach (var p in arrivals)
@@ -61,8 +39,8 @@
     </section>
 
     <section class="sale-banners">
-        <a href="#"><img src="~/img/banner-1.jpg" alt="Fashion sale 50% off" /></a>
-        <a href="#"><img src="~/img/banner-2.jpg" alt="Fashion sale 50% off" /></a>
+        <a asp-controller="Products" asp-action="Index" asp-route-sort="price-asc"><img src="~/img/banner-1.jpg" alt="Fashion sale 50% off" /></a>
+        <a asp-controller="Products" asp-action="Index"><img src="~/img/banner-2.jpg" alt="Fashion sale 50% off" /></a>
     </section>
 
     <section class="mini-lists">
@@ -70,14 +48,14 @@
         {
             <div>
                 <h3>@title</h3>
-                @foreach (var (name, img, price, old, stars) in items)
+                @foreach (var p in items)
                 {
                     <div class="mini-product">
-                        <a asp-controller="Products" asp-action="Detail" class="mini-img"><img src="~/img/products/@(img).jpg" alt="@name" /></a>
+                        <a asp-controller="Products" asp-action="Detail" asp-route-id="@p.Id" class="mini-img"><img src="@p.ImagePath" alt="@p.Name" /></a>
                         <div>
-                            <a asp-controller="Products" asp-action="Detail" class="product-name">@name</a>
-                            <partial name="_Stars" model="stars" />
-                            <div class="price">@price @if (old != "") { <del>@old</del> }</div>
+                            <a asp-controller="Products" asp-action="Detail" asp-route-id="@p.Id" class="product-name">@p.Name</a>
+                            <partial name="_Stars" model="p.Stars" />
+                            <partial name="_Price" model="p" />
                         </div>
                     </div>
                 }
@@ -85,12 +63,3 @@
         }
     </section>
 </div>
-
-<section class="newsletter">
-    <h2>Sign Up For Newsletters</h2>
-    <p>Be the First to Know. Sign up for newsletter today</p>
-    <form action="#">
-        <input type="email" placeholder="Your email address" aria-label="Your email address" />
-        <button type="submit">Subscribe !</button>
-    </form>
-</section>

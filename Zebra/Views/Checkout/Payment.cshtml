@@ -1,26 +1,37 @@
+@model CheckoutInfo
 @{
     Layout = "_CheckoutLayout";
     ViewData["Title"] = "Payment";
     ViewData["Step"] = 3;
+    var types = (List<PaymentType>)ViewBag.PaymentTypes;
+    var billing = ViewBag.Billing as Address;
+    var different = billing != null;
 }
-<div class="co-box co-review">
-    <div><span>Contact</span><p>a@aasdf.com</p><a asp-action="Information">Change</a></div>
-    <div><span>Ship to</span><p>asd, 111 asdf , Czechia</p><a asp-action="Information">Change</a></div>
-    <div><span>Method</span><p>Standard · $0.24</p></div>
-</div>
+<partial name="_Review" model="Model" />
 
-<h2 class="co-section">Payment</h2>
-<p class="co-sub">All transactions are secure and encrypted.</p>
-<div class="co-box"><div class="co-option">Cash on Delivery (COD)</div></div>
+<form method="post" asp-action="Payment">
+    <h2 class="co-section">Payment</h2>
+    <p class="co-sub">No payment is taken online; you pay on delivery or by transfer.</p>
+    <div class="co-box">
+        @foreach (var t in types)
+        {
+            <label class="co-radio"><input type="radio" name="paymentTypeId" value="@t.Id" checked="@(t == types[0])" required /> @t.Name</label>
+        }
+    </div>
+    @if (ViewData.ModelState["paymentTypeId"]?.Errors.FirstOrDefault() is { } pe) { <span class="field-error">@pe.ErrorMessage</span> }
 
-<h2 class="co-section">Billing address</h2>
-<p class="co-sub">Select the address that matches your card or payment method.</p>
-<div class="co-box">
-    <label class="co-radio"><input type="radio" name="billing" checked /> Same as shipping address</label>
-    <label class="co-radio"><input type="radio" name="billing" /> Use a different billing address</label>
-</div>
+    <h2 class="co-section">Billing address</h2>
+    <p class="co-sub">Select the address that matches your payment method.</p>
+    <div class="co-box co-billing">
+        <label class="co-radio"><input type="radio" name="sameBilling" value="true" checked="@(!different)" /> Same as shipping address</label>
+        <label class="co-radio"><input type="radio" name="sameBilling" value="false" checked="@different" /> Use a different billing address</label>
+        <div class="co-billing-fields">
+            <partial name="_AddressFields" model='billing ?? new Address { Country = "Czechia" }' view-data='new ViewDataDictionary(ViewData) { ["Prefix"] = "Billing" }' />
+        </div>
+    </div>
 
-<div class="co-nav">
-    <a asp-action="Shipping">&lsaquo; Return to shipping</a>
-    <a asp-action="Complete" class="co-btn">Complete order</a>
-</div>
+    <div class="co-nav">
+        <a asp-action="Shipping">&lsaquo; Return to shipping</a>
+        <button type="submit" class="co-btn">Complete order</button>
+    </div>
+</form>

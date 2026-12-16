@@ -1,0 +1,2 @@
+@model Product
+<div class="price">$@Model.FinalPrice.ToString("0.00") @if (Model.DiscountPercent > 0) { <del>$@Model.PriceWithVat.ToString("0.00")</del> }</div>

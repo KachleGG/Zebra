@@ -1,90 +1,148 @@
+@model Product
 @{
-    ViewData["Title"] = "Demo product title";
-    var related = new[]
-    {
-        ("Demo product title", "dress", "$29.00", "", "", 0, false),
-        ("Demo product title", "travel-bag", "$80.00", "", "New", 0, false),
-        ("Demo product title", "shirt", "$19.00", "$21.00", "-10%", 5, false),
-        ("11. Product with video", "heels-nude", "$39.00", "", "", 5, false),
-    };
-    var desc = "On the other hand, we denounce with righteous indignation and dislike men who are so beguiled and demoralized by the charms of pleasure of the moment, so blinded by desire, that they cannot foresee the pain and trouble that are bound to ensue; and equal blame belongs to those who fail in their duty through weakness of will";
+    var related = (List<Product>)ViewBag.Related;
+    var mainImage = (string)ViewBag.MainImage;
+    var sizes = Model.SizeProducts.Select(x => x.Size.Name).ToList();
+    var colors = Model.ColorProducts.Select(x => x.Color.Name).ToList();
+    var category = Model.ProductCategories.Select(pc => pc.Category).FirstOrDefault();
+    var reviews = Model.Reviews.OrderByDescending(r => r.CreatedAt).ToList();
 }
 
-<partial name="_PageBanner" model='new[] { "Best Sellers", "Demo product title" }' />
+<partial name="_PageBanner" model='new[] { category?.Name ?? "Shop", Model.Name }' />
 
 <div class="container">
     <section class="product-detail">
         <div class="pd-info">
-            <h2>Demo product title</h2>
-            <div class="pd-rating"><partial name="_Stars" model="0" /> <span>No Reviews</span></div>
-            <div class="pd-price">$50.00</div>
+            <h2>@Model.Name</h2>
+            <div class="pd-rating"><partial name="_Stars" model="Model.Stars" /> <a href="#reviews">@(reviews.Count == 0 ? "No Reviews" : $"{reviews.Count} Review{(reviews.Count == 1 ? "" : "s")}")</a></div>
+            <div class="pd-price">$@Model.FinalPrice.ToString("0.00") @if (Model.DiscountPercent > 0) { <del>$@Model.PriceWithVat.ToString("0.00")</del> }</div>
             <ul class="pd-meta">
-                <li>Vendor: <a href="#"><b>Vendor 5</b></a></li>
-                <li>SKU: <span class="accent">101</span></li>
-                <li>Availability: <span class="accent">In Stock</span></li>
+                @if (Model.Vendor != null)
+                {
+                    <li>Vendor: <a asp-action="Index" asp-route-vendor="@Model.VendorId"><b>@Model.Vendor.Name</b></a></li>
+                }
+                @if (!string.IsNullOrEmpty(Model.Sku)) { <li>SKU: <span class="accent">@Model.Sku</span></li> }
+                <li>Availability: <span class="accent">@(Model.StockedAmount > 0 ? $"In Stock ({Model.StockedAmount})" : "Out of stock")</span></li>
+                <li>Price incl. @Model.VatPercent.ToString("0")% VAT</li>
+                @if (Model.ProductCategories.Count > 0)
+                {
+                    <li>Categories:
+                        @foreach (var pc in Model.ProductCategories)
+                        {
+                            <a asp-action="Index" asp-route-category="@pc.CategoryId">@pc.Category.Name</a>@(pc == Model.ProductCategories.Last() ? "" : ", ")
+                        }
+                    </li>
+                }
             </ul>
-            <p class="pd-desc">@desc</p>
-            <form class="pd-buy" action="#">
-                <div class="pd-qty-row">
-                    <label for="qty">Qty</label>
-                    <div class="qty-spin">
-                        <input id="qty" type="number" value="1" min="1" />
-                        <div><button type="button" aria-label="Increase">+</button><button type="button" aria-label="Decrease">-</button></div>
+            <p class="pd-desc">@Model.Description</p>
+
+            @if (TempData["CartError"] is string err) { <p class="form-error">@err</p> }
+
+            @if (Model.StockedAmount > 0)
+            {
+                <form class="pd-buy" method="post" asp-controller="Cart" asp-action="Add">
+                    <input type="hidden" name="productId" value="@Model.Id" />
+                    @if (sizes.Count > 0 || colors.Count > 0)
+                    {
+                        <div class="pd-variants">
+                            @if (sizes.Count > 0)
+                            {
+                                <label>Size
+                                    <select name="size">@foreach (var s in sizes) { <option>@s</option> }</select>
+                                </label>
+                            }
+                            @if (colors.Count > 0)
+                            {
+                                <label>Color
+                                    <select name="color">@foreach (var c in colors) { <option>@c</option> }</select>
+                                </label>
+                            }
+                        </div>
+                    }
+                    <div class="pd-qty-row">
+                        <label for="qty">Qty</label>
+                        <div class="qty-spin">
+                            <input id="qty" name="amount" type="number" value="1" min="1" max="@Model.StockedAmount" />
+                            <div>
+                                <button type="button" aria-label="Increase" onclick="qty.stepUp()">+</button>
+                                <button type="button" aria-label="Decrease" onclick="qty.stepDown()">-</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn">Add to cart</button>
                     </div>
-                    <button type="submit" class="btn">Add to cart</button>
-                </div>
-                <a asp-controller="Checkout" asp-action="Information" class="btn btn-block">Buy it now</a>
-            </form>
-            <div class="pd-actions">
-                <a href="#">&#8645; Compare This Product</a>
-                <a href="#">&#9825; Add to wishlist</a>
-            </div>
-            <h5>SHARE THIS PRODUCT:</h5>
-            <div class="pd-share">
-                <a href="#" class="s-fb">f</a><a href="#" class="s-tw">t</a><a href="#" class="s-gp">G+</a><a href="#" class="s-pin">P</a>
-            </div>
+                    <button type="submit" name="buyNow" value="true" class="btn btn-block">Buy it now</button>
+                </form>
+            }
+            else
+            {
+                <p class="form-error">This product is sold out right now.</p>
+            }
             <h5>GUARANTEED CHECKOUT:</h5>
             <img src="~/img/payment.png" alt="Amazon, Visa, Mastercard, PayPal, Discover, Amex, Apple Pay, Shop Pay, Google Pay" class="pd-payment" />
         </div>
 
         <div class="pd-gallery">
-            <div class="pd-main-img"><img src="~/img/products/bag-large.jpg" alt="Demo product title" /></div>
-            <div class="pd-thumbs">
-                <button type="button" class="arrow" aria-label="Previous">&lsaquo;</button>
-                @foreach (var t in new[] { "shirt", "travel-bag", "bag", "belt" })
-                {
-                    <a href="#" class="@(t == "bag" ? "active" : "")"><img src="~/img/products/@(t).jpg" alt="" /></a>
-                }
-                <button type="button" class="arrow" aria-label="Next">&rsaquo;</button>
-            </div>
+            <div class="pd-main-img"><img src="@mainImage" alt="@Model.Name" /></div>
+            @if (Model.Images.Count > 1)
+            {
+                <div class="pd-thumbs">
+                    @foreach (var img in Model.Images.OrderBy(i => i.SortOrder))
+                    {
+                        <a asp-action="Detail" asp-route-id="@Model.Id" asp-route-img="@img.Id" class="@(img.Path == mainImage ? "active" : "")"><img src="@img.Path" alt="" /></a>
+                    }
+                </div>
+            }
         </div>
     </section>
 
     <section class="pd-tabs">
         <nav>
-            <a href="#" class="active">Description</a>
-            <a href="#">Reviews</a>
-            <a href="#">Comments</a>
-            <a href="#">Shipping Policy</a>
-            <a href="#">Size Chart</a>
+            <a href="#description" class="active">Description</a>
+            <a href="#reviews">Reviews (@reviews.Count)</a>
         </nav>
-        <div class="pd-tab-body">
-            <p>@desc, which is the same as saying through shrinking from toil and pain. These cases are perfectly simple and easy to distinguish. In a free hour, when our power of choice is untrammelled and when nothing prevents our being able to do what we like best, every pleasure is to be welcomed and every pain avoided. But in certain circumstances and owing to the claims of duty or the obligations of business it will frequently occur that pleasures have to be repudiated and annoyances accepted. The wise man therefore always holds in these matters to this principle of selection: he rejects pleasures to secure other greater pleasures, or else he endures pains to avoid worse pains.</p>
-            <p>Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.</p>
+        <div class="pd-tab-body" id="description">
+            <p>@Model.Description</p>
+            @if (Model.TagProducts.Count > 0)
+            {
+                <p>Tags: @string.Join(", ", Model.TagProducts.Select(t => t.Tag.Name))</p>
+            }
+        </div>
+        <div class="pd-tab-body" id="reviews">
+            <h3>Customer reviews</h3>
+            @foreach (var r in reviews)
+            {
+                <div class="review">
+                    <partial name="_Stars" model="(int)r.Rating" />
+                    <b>@r.AuthorName</b> <small>@r.CreatedAt.ToString("dd.MM.yyyy")</small>
+                    @if (!string.IsNullOrEmpty(r.Message)) { <p>@r.Message</p> }
+                </div>
+            }
+            @if (reviews.Count == 0) { <p>No reviews yet. Be the first!</p> }
+
+            <form method="post" asp-action="Review" asp-route-id="@Model.Id" class="review-form">
+                <h4>Write a review</h4>
+                @if (TempData["ReviewError"] is string rerr) { <p class="form-error">@rerr</p> }
+                <input class="field" name="authorName" required maxlength="255" placeholder="Your name" aria-label="Your name" />
+                <select class="field" name="rating" required aria-label="Rating">
+                    <option value="">Rating</option>
+                    @for (var i = 5; i >= 1; i--) { <option value="@i">@i star@(i == 1 ? "" : "s")</option> }
+                </select>
+                <textarea class="field" name="message" rows="3" placeholder="Your review (optional)" aria-label="Your review"></textarea>
+                <button type="submit" class="btn">Submit review</button>
+            </form>
         </div>
     </section>
 
-    <section class="related">
-        <h2 class="section-title">Related Product</h2>
-        <div class="carousel">
-            <button type="button" class="arrow arrow-left" aria-label="Previous">&lsaquo;</button>
+    @if (related.Count > 0)
+    {
+        <section class="related">
+            <h2 class="section-title">Related Product</h2>
             <div class="product-grid cols-4">
                 @foreach (var p in related)
                 {
                     <partial name="_ProductCard" model="p" />
                 }
             </div>
-            <button type="button" class="arrow arrow-right" aria-label="Next">&rsaquo;</button>
-        </div>
-    </section>
+        </section>
+    }
 </div>

@@ -1,0 +1,28 @@
+@* Address inputs; ViewData["Prefix"] names them (e.g. "Shipping" binds to Shipping.FirstName). *@
+@model Address
+@{
+    var px = (string)ViewData["Prefix"]!;
+    var countries = new[] { "Czechia", "Slovakia", "Germany", "Austria", "Poland" };
+    // Billing fields sit hidden until chosen, so the browser must not require them; the server still validates.
+    var req = px != "Billing";
+    string N(string f) => $"{px}.{f}";
+    Microsoft.AspNetCore.Html.IHtmlContent Err(string f) =>
+        ViewData.ModelState[N(f)]?.Errors.FirstOrDefault() is { } e ? Html.Raw($"<span class=\"field-error\">{System.Net.WebUtility.HtmlEncode(e.ErrorMessage)}</span>") : Html.Raw("");
+}
+<div class="field-row">
+    <div><input class="field" name="@N("FirstName")" value="@Model.FirstName" required="@req" maxlength="255" placeholder="First name" aria-label="First name" />@Err("FirstName")</div>
+    <div><input class="field" name="@N("LastName")" value="@Model.LastName" required="@req" maxlength="255" placeholder="Last name" aria-label="Last name" />@Err("LastName")</div>
+</div>
+<input class="field" name="@N("Company")" value="@Model.Company" maxlength="255" placeholder="Company (optional)" aria-label="Company" />
+<input class="field" name="@N("AddressLine")" value="@Model.AddressLine" required="@req" maxlength="255" placeholder="Address" aria-label="Address" />@Err("AddressLine")
+<input class="field" name="@N("Apartment")" value="@Model.Apartment" maxlength="100" placeholder="Apartment, suite, etc. (optional)" aria-label="Apartment, suite, etc." />
+<input class="field" name="@N("City")" value="@Model.City" required="@req" maxlength="255" placeholder="City" aria-label="City" />@Err("City")
+<div class="field-row">
+    <label class="field field-select">
+        <small>Country/Region</small>
+        <select name="@N("Country")">
+            @foreach (var c in countries) { <option selected="@(c == Model.Country)">@c</option> }
+        </select>
+    </label>
+    <div><input class="field" name="@N("PostalCode")" value="@Model.PostalCode" required="@req" maxlength="20" placeholder="Postal code" aria-label="Postal code" />@Err("PostalCode")</div>
+</div>

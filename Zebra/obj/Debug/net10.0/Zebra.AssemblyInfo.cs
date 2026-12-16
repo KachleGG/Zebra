@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Zebra")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7a7a70b8f70a2757a6409bcadc6cdcc5eb07cbc5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8b21fd7f43d9782e0827a72ae8ee92937f488883")]
 [assembly: System.Reflection.AssemblyProductAttribute("Zebra")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Zebra")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -308,3 +308,23 @@ body.checkout { display: flex; min-height: 100vh; font: 14px/1.5 -apple-system, 
 .co-total { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; font-size: 16px; }
 .co-total span:last-child { font-size: 24px; letter-spacing: -.5px; }
 .co-total small { font-size: 12px; color: #737373; vertical-align: middle; margin-right: 6px; }
+
+/* ---- Dynamic shop additions ---- */
+.co-btn { border: 0; font: inherit; cursor: pointer; }
+.field-error, .form-error { display: block; color: #c0392b; font-size: 13px; margin: -6px 0 10px; }
+.form-error { margin: 0 0 15px; font-size: 14px; }
+.empty-note { padding: 30px 0; font-size: 15px; }
+.empty-note a { color: var(--pink); }
+textarea.field { height: auto; padding: 10px 11px; font: inherit; }
+.pd-buy { margin-bottom: 20px; }
+.co-billing-fields { padding: 14px 16px 2px; border-top: 1px solid #d9d9d9; }
+.co-billing:not(:has(input[value="false"]:checked)) .co-billing-fields { display: none; }
+.pd-variants { display: flex; gap: 20px; margin-bottom: 15px; }
+.pd-variants label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.pd-variants select { height: 38px; border: 1px solid #ddd; padding: 0 10px; background: #fff; }
+.pd-tabs nav a { scroll-margin-top: 20px; }
+.review { padding: 12px 0; border-bottom: 1px solid #eee; }
+.review small { color: #888; margin-left: 6px; }
+.review p { margin: 6px 0 0; }
+.review-form { max-width: 520px; margin: 25px 0 30px; }
+.review-form h4 { margin-bottom: 12px; }

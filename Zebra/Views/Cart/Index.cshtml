@@ -1,61 +1,64 @@
+@model List<CartItem>
 @{
-    ViewData["Title"] = "Your Shopping Cart";
-    var items = new[]
-    {
-        ("11. Product with video", "navy", "heels-nude", "$39.00"),
-        ("Demo product title", "", "bag", "$50.00"),
-    };
+    var subtotal = Model.Sum(i => i.Total);
 }
 
 <partial name="_PageBanner" model='new[] { "Your Shopping Cart" }' />
 
 <div class="container cart-page">
-    <form action="#">
-        <table class="cart-table">
-            <thead>
-                <tr><th>Image</th><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th>Remove</th></tr>
-            </thead>
-            <tbody>
-                @foreach (var (name, variant, img, price) in items)
-                {
-                    <tr>
-                        <td class="cart-img"><a asp-controller="Products" asp-action="Detail"><img src="~/img/products/@(img).jpg" alt="@name" /></a></td>
-                        <td><a asp-controller="Products" asp-action="Detail">@name</a>@if (variant != "") { <br /><span>@variant</span> }</td>
-                        <td>@price</td>
-                        <td>
-                            <div class="cart-qty">
-                                <button type="button" aria-label="Decrease">(-)</button>
-                                <input type="number" value="1" min="1" aria-label="Quantity" />
-                                <button type="button" aria-label="Increase">(+)</button>
-                            </div>
-                        </td>
-                        <td>@price</td>
-                        <td><button type="button" class="cart-remove" aria-label="Remove">&times;</button></td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-        <div class="cart-buttons">
-            <button type="submit" class="btn-dark">Update Cart</button>
-            <a asp-controller="Products" asp-action="Index" class="btn-dark">Continue Shopping</a>
-            <button type="button" class="btn-dark">Clear Cart</button>
-        </div>
-    </form>
+    @if (TempData["CartError"] is string err) { <p class="form-error">@err</p> }
 
-    <div class="cart-bottom">
-        <form class="shipping-estimate" action="#">
-            <h3>Get shipping estimatesss</h3>
-            <select aria-label="Country"><option>---</option><option>Czechia</option></select>
-            <input type="text" placeholder="Zip/Postal Code" aria-label="Zip/Postal Code" />
-            <button type="submit" class="btn-dark">Calculate shipping</button>
-        </form>
-        <div class="cart-totals">
-            <h3>Cart Totals</h3>
-            <table>
-                <tr><th>Subtotal</th><td>$89.00</td></tr>
-                <tr><th>Total</th><td><b>$89.00</b></td></tr>
+    @if (Model.Count == 0)
+    {
+        <p class="empty-note">Your cart is empty. <a asp-controller="Products" asp-action="Index">Continue shopping</a></p>
+    }
+    else
+    {
+        @* Row buttons post to their own actions via formaction; Update posts the quantities. *@
+        <form method="post" asp-action="Update" id="cart-form">
+            <table class="cart-table">
+                <thead>
+                    <tr><th>Image</th><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th>Remove</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var qtyId = $"qty-{item.Index}";
+                        <tr>
+                            <td class="cart-img"><a asp-controller="Products" asp-action="Detail" asp-route-id="@item.Product.Id"><img src="@item.Product.ImagePath" alt="@item.Product.Name" /></a></td>
+                            <td><a asp-controller="Products" asp-action="Detail" asp-route-id="@item.Product.Id">@item.Product.Name</a>@if (item.Variant != null) { <br /><span>@item.Variant</span> }</td>
+                            <td>$@item.Product.FinalPrice.ToString("0.00")</td>
+                            <td>
+                                <div class="cart-qty">
+                                    <button type="button" aria-label="Decrease" onclick="document.getElementById('@qtyId').stepDown()">(-)</button>
+                                    <input id="@qtyId" type="number" name="amounts[@item.Index]" value="@item.Line.Amount" min="0" max="@item.Product.StockedAmount" aria-label="Quantity" />
+                                    <button type="button" aria-label="Increase" onclick="document.getElementById('@qtyId').stepUp()">(+)</button>
+                                </div>
+                            </td>
+                            <td>$@item.Total.ToString("0.00")</td>
+                            <td><button type="submit" class="cart-remove" aria-label="Remove" formaction="@Url.Action("Remove", new { index = item.Index })" formnovalidate>&times;</button></td>
+                        </tr>
+                    }
+                </tbody>
             </table>
-            <a asp-controller="Checkout" asp-action="Information" class="btn-dark">Proceed to Checkout</a>
+            <div class="cart-buttons">
+                <button type="submit" class="btn-dark">Update Cart</button>
+                <a asp-controller="Products" asp-action="Index" class="btn-dark">Continue Shopping</a>
+                <button type="submit" class="btn-dark" formaction="@Url.Action("Clear")" formnovalidate onclick="return confirm('Remove everything from the cart?')">Clear Cart</button>
+            </div>
+        </form>
+
+        <div class="cart-bottom">
+            <div></div>
+            <div class="cart-totals">
+                <h3>Cart Totals</h3>
+                <table>
+                    <tr><th>Subtotal</th><td>$@subtotal.ToString("0.00")</td></tr>
+                    <tr><th>Shipping</th><td>Chosen at checkout</td></tr>
+                    <tr><th>Total</th><td><b>$@subtotal.ToString("0.00")</b></td></tr>
+                </table>
+                <a asp-controller="Checkout" asp-action="Information" class="btn-dark">Proceed to Checkout</a>
+            </div>
         </div>
-    </div>
+    }
 </div>

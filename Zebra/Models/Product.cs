@@ -35,5 +35,15 @@ namespace Zebra.Models
         public ICollection<ColorProduct> ColorProducts { get; set; } = new List<ColorProduct>();
         public ICollection<TagProduct> TagProducts { get; set; } = new List<TagProduct>();
         public ICollection<Review> Reviews { get; set; } = new List<Review>();
+
+        // Customer-facing prices: Price is stored excl. VAT (same formula as the admin order detail).
+        public decimal PriceWithVat => Math.Round(Price * (1 + VatPercent / 100), 2);
+        public decimal FinalPrice => Math.Round(Price * (1 - DiscountPercent / 100) * (1 + VatPercent / 100), 2);
+
+        public string ImagePath =>
+            (Images.FirstOrDefault(i => i.IsPrimary) ?? Images.OrderBy(i => i.SortOrder).FirstOrDefault())?.Path
+            ?? "/img/products/bag.jpg";
+
+        public int Stars => Reviews.Count == 0 ? 0 : (int)Math.Round(Reviews.Average(r => r.Rating));
     }
 }

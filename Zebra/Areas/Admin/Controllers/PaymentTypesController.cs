@@ -45,8 +45,13 @@ namespace Zebra.Areas.Admin.Controllers
         [HttpPost]
         public IActionResult Delete(int id)
         {
-            var type = _context.PaymentTypes.Find(id);
+            var type = _context.PaymentTypes.Include(x => x.Orders).FirstOrDefault(x => x.Id == id);
             if (type == null) return NotFound();
+            if (type.Orders.Count > 0)
+            {
+                TempData["Error"] = $"This payment type is used by {type.Orders.Count} order(s) and can't be deleted.";
+                return RedirectToAction(nameof(Index));
+            }
             _context.PaymentTypes.Remove(type);
             _context.SaveChanges();
             return RedirectToAction(nameof(Index));

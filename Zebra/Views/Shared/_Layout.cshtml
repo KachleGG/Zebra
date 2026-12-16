@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -17,34 +17,32 @@
                     <partial name="_SocialIcons" />
                 </div>
                 <div class="topbar-right">
-                    <a href="#" class="caret">My Account</a>
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Administration</a>
                     <span>|</span>
                     <a href="#" class="caret">USD</a>
                 </div>
             </div>
             <div class="header-main">
                 <a asp-controller="Home" asp-action="Index" class="logo">DEBRA</a>
-                <form class="header-search" action="#">
-                    <input type="search" placeholder="Search our store" aria-label="Search our store" />
+                <form class="header-search" method="get" asp-area="" asp-controller="Products" asp-action="Index">
+                    <input type="search" name="q" value="@Context.Request.Query["q"]" placeholder="Search our store" aria-label="Search our store" />
                     <button type="submit" aria-label="Search">
                         <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" /></svg>
                     </button>
                 </form>
                 <a asp-controller="Cart" asp-action="Index" class="header-cart" aria-label="Cart">
                     <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" /></svg>
-                    <span class="cart-count">2</span>
+                    <span class="cart-count">@Context.Session.CartCount()</span>
                 </a>
             </div>
         </div>
     </header>
 
     <nav class="main-nav">
-        <a asp-controller="Home" asp-action="Index" class="caret">Home</a>
-        <a asp-controller="Products" asp-action="Index" class="caret">Shop</a>
-        <a asp-controller="Products" asp-action="Index" class="caret">Products</a>
-        <a href="#" class="caret">Blog</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
+        <a asp-controller="Home" asp-action="Index" >Home</a>
+        <a asp-controller="Products" asp-action="Index" >Shop</a>
+        <a asp-controller="Products" asp-action="Index" asp-route-sort="price-asc">Best Prices</a>
+        <a asp-controller="Cart" asp-action="Index">Cart</a>
     </nav>
 
     <main>

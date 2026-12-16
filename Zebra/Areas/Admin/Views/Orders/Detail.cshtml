@@ -4,7 +4,7 @@
     ViewData["Title"] = $"Order #{Model.Id}";
 
     decimal LineTotal(decimal unitPrice, decimal discount, decimal vat, int amount) =>
-        Math.Round(unitPrice * (1 - discount / 100) * (1 + vat / 100) * amount, 2);
+        Math.Round(unitPrice * (1 - discount / 100) * (1 + vat / 100), 2) * amount; // per-unit rounding, same as the shop
 
     var itemsTotal = Model.OrderProducts.Sum(op => LineTotal(op.UnitPrice, op.DiscountPercent, op.VatPercent, op.Amount));
 }

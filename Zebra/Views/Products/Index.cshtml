@@ -1,107 +1,103 @@
+@model Zebra.Controllers.ProductListModel
 @{
-    ViewData["Title"] = "Best Sellers";
-    var products = new[]
-    {
-        ("Demo product title", "dress", "$29.00", "", "", 0, false),
-        ("Demo product title", "bag", "$50.00", "", "", 0, false),
-        ("Demo product title", "travel-bag", "$80.00", "", "New", 0, false),
-        ("Demo product title", "shirt", "$19.00", "$21.00", "-10%", 5, false),
-        ("11. Product with video", "heels-nude", "$39.00", "", "", 5, false),
-        ("9. Without shortcode product", "heels-glitter", "$79.00", "", "", 0, false),
-        ("8. Countdown product", "belt", "$39.00", "$60.00", "-35%", 0, true),
-        ("7. Sample affiliate product", "tshirt", "$29.00", "", "", 0, false),
-        ("6. Variable with soldout product", "watch", "$55.00", "$75.00", "-27%", 5, false),
-    };
+    var from = Model.Total == 0 ? 0 : (Model.Page - 1) * Model.Show + 1;
+    var to = Math.Min(Model.Page * Model.Show, Model.Total);
+    var summary = $"Showing {from} - {to} of {Model.Total} result";
+    // Same query string, only the page swapped, so paging keeps every filter.
+    string PageUrl(int page) => "?" + string.Join("&", Context.Request.Query.Where(kv => kv.Key != "page")
+        .SelectMany(kv => kv.Value.Select(v => $"{kv.Key}={Uri.EscapeDataString(v ?? "")}")).Append($"page={page}"));
 }
 
-<partial name="_PageBanner" model='new[] { "Best Sellers" }' />
+<partial name="_PageBanner" model='new[] { (string)ViewData["Title"]! }' />
+
+@* Every filter control below belongs to this one GET form (via the form attribute). *@
+<form id="filters" method="get" asp-action="Index"></form>
+@if (Model.Category != null) { <input type="hidden" name="category" value="@Model.Category" form="filters" /> }
 
 <div class="container shop-layout">
     <div class="shop-main">
         <div class="toolbar">
-            <div class="view-switch">
-                <a href="#" class="active" aria-label="Grid view"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="2" cy="2" r="1.6" /><circle cx="8" cy="2" r="1.6" /><circle cx="14" cy="2" r="1.6" /><circle cx="2" cy="8" r="1.6" /><circle cx="8" cy="8" r="1.6" /><circle cx="14" cy="8" r="1.6" /><circle cx="2" cy="14" r="1.6" /><circle cx="8" cy="14" r="1.6" /><circle cx="14" cy="14" r="1.6" /></svg></a>
-                <a href="#" aria-label="List view"><svg width="20" height="16" viewBox="0 0 20 16" fill="currentColor"><rect y="1" width="20" height="1.4" /><rect y="7" width="20" height="1.4" /><rect y="13" width="20" height="1.4" /></svg></a>
-            </div>
-            <span>Showing 1 - 9 of 12 result</span>
+            <span>@summary</span>
             <label class="toolbar-select">Show:
-                <select><option>9</option><option>12</option><option>24</option></select>
+                <select name="show" form="filters" onchange="this.form.submit()">
+                    @foreach (var n in new[] { 9, 12, 24 })
+                    {
+                        <option value="@n" selected="@(n == Model.Show)">@n</option>
+                    }
+                </select>
             </label>
             <label class="toolbar-select">Sort by :
-                <select class="wide"><option>Best Selling</option><option>Price, low to high</option><option>Price, high to low</option></select>
+                <select name="sort" form="filters" class="wide" onchange="this.form.submit()">
+                    @foreach (var (v, label) in new[] { ("new", "Newest"), ("price-asc", "Price, low to high"), ("price-desc", "Price, high to low"), ("name", "Name, A-Z") })
+                    {
+                        <option value="@v" selected="@(v == Model.Sort)">@label</option>
+                    }
+                </select>
             </label>
         </div>
 
+        @if (Model.Products.Count == 0)
+        {
+            <p class="empty-note">No products match your filters. <a asp-action="Index">Clear all filters</a></p>
+        }
         <div class="product-grid cols-3">
-            @foreach (var p in products)
+            @foreach (var p in Model.Products)
             {
                 <partial name="_ProductCard" model="p" />
             }
         </div>
 
-        <div class="pagination">
-            <div>
-                <a href="#">Prev</a>
-                <a href="#" class="active">1</a>
-                <a href="#">2</a>
-                <a href="#">Next</a>
+        @if (Model.Pages > 1)
+        {
+            <div class="pagination">
+                <div>
+                    @if (Model.Page > 1) { <a href="@PageUrl(Model.Page - 1)">Prev</a> }
+                    @for (var i = 1; i <= Model.Pages; i++)
+                    {
+                        <a href="@PageUrl(i)" class="@(i == Model.Page ? "active" : "")">@i</a>
+                    }
+                    @if (Model.Page < Model.Pages) { <a href="@PageUrl(Model.Page + 1)">Next</a> }
+                </div>
+                <span>@summary</span>
             </div>
-            <span>Showing 1 - 9 of 12 result</span>
-        </div>
+        }
     </div>
 
     <aside class="sidebar">
         <div class="side-block">
             <h4>Search</h4>
-            <form class="side-search" action="#">
-                <input type="search" placeholder="Search our store" aria-label="Search our store" />
-                <button type="submit">Search</button>
-            </form>
+            <div class="side-search">
+                <input type="search" name="q" value="@Model.Q" form="filters" placeholder="Search our store" aria-label="Search our store" />
+                <button type="submit" form="filters">Search</button>
+            </div>
         </div>
         <div class="side-block">
             <h4>Categories</h4>
             <ul class="side-links">
-                <li><a href="#" class="active">Best Sellers (12)</a></li>
-                <li><a href="#">New Arrivals (14)</a></li>
-                <li><a href="#">Sale Items (14)</a></li>
-                <li><a href="#">Top Sell (14)</a></li>
+                <li><a asp-action="Index" class="@(Model.Category == null ? "active" : "")">All products</a></li>
+                @foreach (var c in Model.Categories)
+                {
+                    <li><a asp-action="Index" asp-route-category="@c.Id" class="@(c.Id == Model.Category ? "active" : "")">@c.Name (@c.ProductCategories.Count)</a></li>
+                }
             </ul>
         </div>
-        <div class="side-block">
-            <h4>Vendors</h4>
-            <div class="checks">
-                @foreach (var v in new[] { "Vendor 1", "Vendor 10", "Vendor 11", "Vendor 12", "Vendor 2" })
-                {
-                    <label><input type="checkbox" /> @v</label>
-                }
+        @foreach (var (title, name, items, selected, twoCol) in new (string, string, IEnumerable<(int Id, string Name)>, int[], bool)[]
+        {
+            ("Vendors", "vendor", Model.Vendors.Select(x => (x.Id, x.Name)), Model.VendorIds, false),
+            ("Color", "color", Model.Colors.Select(x => (x.Id, x.Name)), Model.ColorIds, true),
+            ("Size", "size", Model.Sizes.Select(x => (x.Id, x.Name)), Model.SizeIds, true),
+            ("Tags", "tag", Model.Tags.Select(x => (x.Id, x.Name)), Model.TagIds, true),
+        })
+        {
+            <div class="side-block">
+                <h4>@title</h4>
+                <div class="checks @(twoCol ? "two-col" : "")">
+                    @foreach (var (id, label) in items)
+                    {
+                        <label><input type="checkbox" name="@name" value="@id" form="filters" checked="@selected.Contains(id)" onchange="this.form.submit()" /> @label</label>
+                    }
+                </div>
             </div>
-        </div>
-        <div class="side-block">
-            <h4>Color</h4>
-            <div class="checks two-col">
-                @foreach (var v in new[] { "Red", "Green", "Blue", "Yellow", "White" })
-                {
-                    <label><input type="checkbox" /> @v</label>
-                }
-            </div>
-        </div>
-        <div class="side-block">
-            <h4>Size</h4>
-            <div class="checks two-col">
-                @foreach (var v in new[] { "S", "M", "L", "Xl", "Xxl" })
-                {
-                    <label><input type="checkbox" /> @v</label>
-                }
-            </div>
-        </div>
-        <div class="side-block">
-            <h4>Tags</h4>
-            <div class="checks two-col">
-                @foreach (var v in new[] { "Black", "Blue", "Fiber", "Gold", "Gray" })
-                {
-                    <label><input type="checkbox" /> @v</label>
-                }
-            </div>
-        </div>
+        }
     </aside>
 </div>

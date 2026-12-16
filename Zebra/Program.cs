@@ -8,6 +8,9 @@ namespace Zebra
 
             // Add services to the container.
             builder.Services.AddDbContext<MyContext>();
+            // The cart and checkout steps live in the session (guest checkout, no accounts).
+            builder.Services.AddDistributedMemoryCache();
+            builder.Services.AddSession(o => { o.Cookie.HttpOnly = true; o.Cookie.IsEssential = true; o.IdleTimeout = TimeSpan.FromHours(2); });
 
             // Every POST form must carry the antiforgery token (the <form> tag helper adds it).
             builder.Services.AddControllersWithViews(options =>
@@ -27,6 +30,7 @@ namespace Zebra
             // Number inputs send "29.50"; a fixed culture makes it bind as a decimal on any OS locale.
             app.UseRequestLocalization("en-US");
             app.UseRouting();
+            app.UseSession();
 
             app.UseAuthorization();
 

@@ -1,31 +1,37 @@
+@model Order
 @{
     Layout = "_CheckoutLayout";
     ViewData["Title"] = "Thank you";
     ViewData["Step"] = 4;
 }
+@functions {
+    static Microsoft.AspNetCore.Html.IHtmlContent Addr(Address a) => new Microsoft.AspNetCore.Html.HtmlString(string.Join("<br />",
+        new[] { $"{a.FirstName} {a.LastName}", a.Company, $"{a.AddressLine} {a.Apartment}".Trim(), $"{a.PostalCode} {a.City}", a.Country }
+        .Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => System.Net.WebUtility.HtmlEncode(s))));
+}
 <div class="co-thanks">
     <svg class="co-check-icon" width="50" height="50" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2"><circle cx="25" cy="25" r="23" /><path d="M17 25.5l5.5 5.5L34 19.5" /></svg>
-    <small>Order #1001</small>
+    <small>Order #@Model.Id</small>
     <h2>Thank you!</h2>
 </div>
 
 <div class="co-box co-pad">
     <h3>Your order is confirmed</h3>
-    <p class="co-sub">You'll receive a confirmation email with your order number shortly.</p>
+    <p class="co-sub">We'll contact you at @Model.EmailOrPhone about delivery.</p>
 </div>
 
 <div class="co-box co-pad">
     <h3>Customer information</h3>
     <div class="co-info-grid">
-        <div><h4>Contact information</h4><p>a@aasdf.com</p></div>
-        <div><h4>Payment method</h4><p>Cash on Delivery (COD) - $89.24</p></div>
-        <div><h4>Shipping address</h4><p>adsf<br />asd<br />111 asdf<br />Czechia</p></div>
-        <div><h4>Billing address</h4><p>adsf<br />asd<br />111 asdf<br />Czechia</p></div>
-        <div><h4>Shipping method</h4><p>Standard</p></div>
+        <div><h4>Contact information</h4><p>@Model.EmailOrPhone</p></div>
+        <div><h4>Payment method</h4><p>@Model.PaymentType.Name - $@Model.TotalPrice.ToString("0.00")</p></div>
+        <div><h4>Shipping address</h4><p>@Addr(Model.ShippingAddress)</p></div>
+        <div><h4>Billing address</h4><p>@if (Model.BillingAddressId == Model.ShippingAddressId) { <text>Same as shipping address</text> } else { @Addr(Model.BillingAddress) }</p></div>
+        <div><h4>Shipping method</h4><p>@Model.ShippingMethod.Name</p></div>
     </div>
 </div>
 
 <div class="co-nav">
-    <span>Need help? <a href="#">Contact us</a></span>
+    <span>Need help? Call 1-800-345-6789</span>
     <a asp-controller="Home" asp-action="Index" class="co-btn">Continue shopping</a>
 </div>

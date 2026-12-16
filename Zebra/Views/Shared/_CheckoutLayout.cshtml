@@ -32,21 +32,22 @@
     </div>
     <aside class="co-summary">
         <div class="co-inner">
-            @foreach (var (name, variant, img, price) in new[] { ("11. Product with video", "navy", "heels-nude", "$39.00"), ("Demo product title", "", "bag", "$50.00") })
+            @{ var summary = ViewData["Summary"] as CheckoutSummary ?? new CheckoutSummary(new(), null); }
+            @foreach (var line in summary.Lines)
             {
                 <div class="co-item">
-                    <div class="co-thumb"><img src="~/img/products/@(img).jpg" alt="@name" /><span>1</span></div>
-                    <div class="co-item-name">@name @if (variant != "") { <small>@variant</small> }</div>
-                    <div>@price</div>
+                    <div class="co-thumb"><img src="@line.Image" alt="@line.Name" /><span>@line.Amount</span></div>
+                    <div class="co-item-name">@line.Name @if (!string.IsNullOrEmpty(line.Variant)) { <small>@line.Variant</small> }</div>
+                    <div>$@line.Total.ToString("0.00")</div>
                 </div>
             }
             <div class="co-lines">
-                <div><span>Subtotal</span><span>$89.00</span></div>
-                <div><span>Shipping</span>@if (step == 1) { <small>Calculated at next step</small> } else { <span>$0.24</span> }</div>
+                <div><span>Subtotal</span><span>$@summary.Subtotal.ToString("0.00")</span></div>
+                <div><span>Shipping</span>@if (summary.Shipping == null) { <small>Calculated at next step</small> } else { <span>$@summary.Shipping.Value.ToString("0.00")</span> }</div>
             </div>
             <div class="co-total">
                 <span>Total</span>
-                <span><small>USD</small> @(step == 1 ? "$89.00" : "$89.24")</span>
+                <span><small>USD</small> $@summary.Total.ToString("0.00")</span>
             </div>
         </div>
     </aside>

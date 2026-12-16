@@ -1,35 +1,22 @@
+@model CheckoutInfo
 @{
     Layout = "_CheckoutLayout";
     ViewData["Title"] = "Information";
     ViewData["Step"] = 1;
 }
-<form action="#" method="post">
+<form method="post" asp-action="Information">
     <div class="co-heading">
         <h2>Contact information</h2>
-        <p>Already have an account? <a href="#">Log in</a></p>
+        <p>No account needed</p>
     </div>
-    <input class="field" type="text" placeholder="Email or mobile phone number" aria-label="Email or mobile phone number" />
-    <label class="co-check"><input type="checkbox" /> Keep me up to date on news and exclusive offers</label>
+    <input class="field" name="EmailOrPhone" value="@Model.EmailOrPhone" required maxlength="255" placeholder="Email or mobile phone number" aria-label="Email or mobile phone number" />
+    <span asp-validation-for="EmailOrPhone" class="field-error"></span>
 
     <h2 class="co-section">Shipping address</h2>
-    <div class="field-row">
-        <input class="field" type="text" placeholder="First name (optional)" aria-label="First name" />
-        <input class="field" type="text" placeholder="Last name" aria-label="Last name" />
-    </div>
-    <input class="field" type="text" placeholder="Address" aria-label="Address" />
-    <input class="field" type="text" placeholder="Apartment, suite, etc. (optional)" aria-label="Apartment, suite, etc." />
-    <input class="field" type="text" placeholder="City" aria-label="City" />
-    <div class="field-row">
-        <label class="field field-select">
-            <small>Country/Region</small>
-            <select><option>Czechia</option><option>Slovakia</option><option>Germany</option></select>
-        </label>
-        <input class="field" type="text" placeholder="Postal code" aria-label="Postal code" />
-    </div>
-    <label class="co-check"><input type="checkbox" /> Save this information for next time</label>
+    <partial name="_AddressFields" model="Model.Shipping" view-data='new ViewDataDictionary(ViewData) { ["Prefix"] = "Shipping" }' />
 
     <div class="co-nav">
         <a asp-controller="Cart" asp-action="Index">&lsaquo; Return to cart</a>
-        <a asp-action="Shipping" class="co-btn">Continue to shipping</a>
+        <button type="submit" class="co-btn">Continue to shipping</button>
     </div>
 </form>
