@@ -1,0 +1,39 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Sign in";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Sign in - Zebra admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-dark d-flex align-items-center min-vh-100">
+    <main class="container" style="max-width: 400px">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-4">ZEBRA <small class="text-secondary fs-6">admin</small></h1>
+                @if (ViewData["Error"] is string error)
+                {
+                    <div class="alert alert-danger" role="alert">@error</div>
+                }
+                <form method="post" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]">
+                    <div class="mb-3">
+                        <label for="login" class="form-label">Username or email</label>
+                        <input id="login" name="login" value="@ViewData["Login"]" class="form-control" required autocomplete="username" autofocus />
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label">Password</label>
+                        <input id="password" name="password" type="password" class="form-control" required autocomplete="current-password" />
+                    </div>
+                    <button class="btn btn-primary w-100">Sign in</button>
+                </form>
+            </div>
+        </div>
+        <p class="text-center mt-3"><a asp-area="" asp-controller="Home" asp-action="Index" class="text-white-50">&larr; Back to shop</a></p>
+    </main>
+</body>
+</html>

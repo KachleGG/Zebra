@@ -1,0 +1,39 @@
+@model List<Zebra.Models.Admin>
+@{ var currentId = (int)ViewBag.CurrentId; }
+
+<form method="post" asp-action="Create" class="row g-2 mb-4 align-items-end">
+    <div class="col-auto"><label for="new-username" class="form-label small">Username</label><input id="new-username" name="username" class="form-control" required maxlength="100" autocomplete="off" /></div>
+    <div class="col-auto"><label for="new-email" class="form-label small">Email</label><input id="new-email" name="email" type="email" class="form-control" required maxlength="255" autocomplete="off" /></div>
+    <div class="col-auto"><label for="new-password" class="form-label small">Password</label><input id="new-password" name="password" type="password" class="form-control" required minlength="8" autocomplete="new-password" /></div>
+    <div class="col-auto"><button class="btn btn-primary">Add administrator</button></div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light"><tr><th>ID</th><th>Username</th><th>Email</th><th>New password</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.Id</td>
+                    <td>@a.Username @if (a.Id == currentId) { <span class="badge text-bg-secondary">you</span> }</td>
+                    <td>@a.Email</td>
+                    <td>
+                        <form method="post" asp-action="ChangePassword" asp-route-id="@a.Id" class="d-flex gap-2">
+                            <input name="password" type="password" class="form-control form-control-sm w-auto" required minlength="8" autocomplete="new-password" aria-label="New password for @a.Username" />
+                            <button class="btn btn-sm btn-outline-secondary">Change</button>
+                        </form>
+                    </td>
+                    <td class="text-end">
+                        @if (a.Id != currentId)
+                        {
+                            <form method="post" asp-action="Delete" asp-route-id="@a.Id" onsubmit="return confirm('Delete administrator @a.Username?')">
+                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
